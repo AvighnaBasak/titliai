@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  /* Pastel Palette based on screenshot */
+  --pastel-pink: #FF9AA2;
+  /* Sidebar main */
+  --pastel-light-pink: #FFB7B2;
+  --pastel-salmon: #FFDAC1;
+  --pastel-lime: #E2F0CB;
+  /* Text / Accents */
+  --pastel-mint: #B5EAD7;
+  --pastel-cream: #FFFFD8;
+  /* Background base */
+
+  --text-dark: #4A5D45;
+  /* Dark green for text */
+  --text-light: #F9F9F9;
+
+  --background: var(--pastel-cream);
+  --foreground: var(--text-dark);
+}
+
+@theme inline {
+  --color-pastel-pink: var(--pastel-pink);
+  --color-pastel-light-pink: var(--pastel-light-pink);
+  --color-pastel-salmon: var(--pastel-salmon);
+  --color-pastel-lime: var(--pastel-lime);
+  --color-pastel-mint: var(--pastel-mint);
+  --color-pastel-cream: var(--pastel-cream);
+  --color-text-dark: var(--text-dark);
+
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--pastel-cream);
+  color: var(--text-dark);
+  font-family: var(--font-mono), monospace;
+  overflow: hidden;
+  /* Background Image styling */
+  background-image: url('../assets/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Custom Scrollbar for the new aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pastel-pink);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dark);
+}
