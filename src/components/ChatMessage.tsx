@@ -170,8 +170,8 @@ export default function ChatMessage({
             <div className="flex items-start gap-2.5 md:gap-4 mb-1 md:mb-2">
                 {/* Titli Avatar */}
                 <div className="mt-1 w-6 h-6 md:w-8 md:h-8 rounded-full bg-pastel-mint flex items-center justify-center text-text-dark shadow-sm overflow-visible">
-                    <Image src={pcIcon} alt="Titli" width={28} height={28} className="md:hidden" />
-                    <Image src={pcIcon} alt="Titli" width={34} height={34} className="hidden md:block" />
+                    <Image src={pcIcon} alt="Titli" width={28} height={28} className="md:hidden" unoptimized />
+                    <Image src={pcIcon} alt="Titli" width={34} height={34} className="hidden md:block" unoptimized />
                 </div>
 
                 <div className="flex-1 min-w-0">

@@ -305,7 +305,7 @@ export default function Home() {
           {!hasInteracted && (
             <div className="flex-1 flex flex-col items-center justify-center p-8 animate-fade-in pb-32">
               <div className="flex items-center gap-2 select-none" style={{ marginBottom: '6px' }}>
-                <Image src={pcIcon} alt="Titli" width={28} height={28} />
+                <Image src={pcIcon} alt="Titli" width={28} height={28} unoptimized />
                 <span className="text-lg md:text-xl font-medium text-[#8c926b] font-mono">Hiii im Titli!</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-[#8c926b] font-mono select-none" style={{ marginBottom: '24px' }}>
