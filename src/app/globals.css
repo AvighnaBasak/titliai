@@ -35,7 +35,6 @@
 * {
   box-sizing: border-box;
   margin: 0;
-  padding: 0;
 }
 
 body {
@@ -66,4 +65,45 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-dark);
+}
+
+/* Water Meter Animations */
+@keyframes waterSway {
+
+  0%,
+  100% {
+    transform: scaleX(1) translateX(0);
+  }
+
+  50% {
+    transform: scaleX(1.1) translateX(1px);
+  }
+}
+
+@keyframes bubbleFloat {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-80px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes aboutModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }

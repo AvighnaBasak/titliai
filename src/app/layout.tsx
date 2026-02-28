@@ -8,12 +8,15 @@ const jetBrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Titli - Your Local AI Study Companion",
-  description: "A brilliant AI that runs entirely in your browser. Zero water consumption, 100% privacy.",
-  keywords: ["AI", "local AI", "WebLLM", "privacy", "green AI", "study companion"],
+  title: "Titli - Eco-Friendly AI Study Companion",
+  description: "A high-intelligence AI chatbot with near-zero water usage, powered by Groq's ultra-efficient LPU chips.",
+  keywords: ["AI", "eco-friendly AI", "Groq", "privacy", "green AI", "study companion", "DeepSeek"],
   authors: [{ name: "Titli" }],
-  icons: {
-    icon: "/favicon.ico",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: "Titli AI",
+    statusBarStyle: "default",
   },
 };
 
@@ -23,7 +26,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Titli AI" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="theme-color" content="#F5A7B0" />
+      </head>
       <body
         className={`${jetBrainsMono.variable} font-mono antialiased`}
       >

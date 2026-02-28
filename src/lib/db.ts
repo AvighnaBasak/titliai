@@ -66,7 +66,7 @@ export const chatOperations = {
     async addMessage(message: Omit<Message, 'id'>): Promise<number> {
         const messageId = await db.messages.add(message as Message);
         await db.chats.update(message.chatId, { lastMessageAt: new Date() });
-        return messageId;
+        return messageId as number;
     },
 
     async getMessages(chatId: string): Promise<Message[]> {
@@ -75,5 +75,19 @@ export const chatOperations = {
 
     async updateMessage(messageId: number, content: string): Promise<void> {
         await db.messages.update(messageId, { content });
+    },
+
+    async deleteMessage(messageId: number): Promise<void> {
+        await db.messages.delete(messageId);
+    },
+
+    async deleteMessagesFromIndex(chatId: string, fromIndex: number): Promise<void> {
+        const allMessages = await db.messages.where('chatId').equals(chatId).sortBy('timestamp');
+        const toDelete = allMessages.slice(fromIndex);
+        for (const msg of toDelete) {
+            if (msg.id !== undefined) {
+                await db.messages.delete(msg.id);
+            }
+        }
     },
 };

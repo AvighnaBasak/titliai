@@ -1,24 +1,25 @@
-# 🦋 Titli - Your Local AI Study Companion
+# 🦋 Titli - Eco-Friendly AI Study Companion
 
-A beautiful, eco-conscious AI chat application that runs **100% locally** in your browser using WebLLM. Zero data center water consumption, complete privacy.
+A beautiful, eco-conscious AI chatbot powered by **Groq's ultra-efficient LPU chips** and **DeepSeek-R1**. Near-zero water usage, blazing fast inference, runs perfectly on any device.
 
 ## ✨ Features
 
 ### Core Features
-- **🌱 Fully Local AI**: Powered by Llama-3.2-3B running entirely in your browser via WebLLM
-- **💧 Zero Water Usage**: No data centers, no cloud processing
-- **🔒 Complete Privacy**: Your conversations never leave your device
+- **🌱 Eco-Friendly AI**: Powered by Groq LPU chips that use air cooling instead of water cooling
+- **💧 Near-Zero Water Usage**: No water-intensive data center cooling
+- **⚡ Blazing Fast**: ~300 words per second via Groq's specialized inference hardware
+- **🧠 High Intelligence**: Uses DeepSeek-R1, a state-of-the-art reasoning model
+- **📱 Device Friendly**: Runs perfectly on 8GB laptops and older phones
 - **📚 Document Intelligence**: Upload PDFs to give Titli context for your questions
 - **💾 Local Chat History**: All conversations stored in IndexedDB using Dexie.js
 - **⚡ Streaming Responses**: Real-time AI responses as they're generated
+- **🔍 Smart Web Search**: Automatic keyword-based search for current events
 
 ### UI/UX
 - **Gritty Minimalist Aesthetic**: Paper white, forest green, and stone gray palette
 - **Gemini-Inspired Interface**: Clean, modern chat UI
-- **Immersive Loading**: Beautiful loading screen with progress tracking
 - **Collapsible Sidebar**: Access your previous chats
-- **Sleep Mode**: Automatically disposes the engine after 10 minutes of inactivity to save battery
-- **Eco Stats Footer**: Track your environmental impact (spoiler: it's zero!)
+- **About Page**: Learn about Titli's environmental impact
 
 ## 🚀 Getting Started
 
@@ -28,6 +29,11 @@ A beautiful, eco-conscious AI chat application that runs **100% locally** in you
 # Install dependencies
 npm install
 
+# Set up environment variables
+# Create a .env.local file with your API keys:
+# GROQ_API_KEY=your_groq_api_key
+# JINA_API_KEY=your_jina_api_key
+
 # Run development server
 npm run dev
 ```
@@ -36,13 +42,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### First Run
 
-On your first visit, Titli will:
-1. Download the Llama-3.2-3B model (~1.5GB)
-2. Initialize the WebLLM engine
-3. Display a progress bar showing download status
-4. Greet you once ready!
-
-**Note**: The initial download may take a few minutes depending on your connection. The model is cached in your browser, so subsequent visits will load instantly.
+Titli is ready instantly — no model downloads required! The AI runs on Groq's cloud infrastructure, so there's no waiting for model initialization.
 
 ## 🎨 Design Philosophy
 
@@ -54,7 +54,7 @@ On your first visit, Titli will:
 
 ### Gritty Minimalism
 - Subtle grain texture overlay
-- Clean typography with Geist Sans
+- Clean typography with JetBrains Mono
 - E-ink inspired markdown rendering for AI responses
 - Micro-animations for smooth interactions
 
@@ -79,35 +79,34 @@ On your first visit, Titli will:
 4. Click "New Chat" to start fresh
 5. Delete chats by hovering and clicking the trash icon
 
+### About
+Click the **About** button at the bottom of the sidebar to learn about Titli's environmental impact compared to standard cloud AI.
+
 ## 🛠️ Tech Stack
 
 - **Framework**: Next.js 16 (App Router)
 - **Styling**: Tailwind CSS v4
-- **AI Engine**: @mlc-ai/web-llm (Llama-3.2-3B)
+- **AI Engine**: Groq API (DeepSeek-R1-Distill-Llama-70B)
 - **Database**: Dexie.js (IndexedDB)
 - **PDF Parsing**: pdf.js
 - **Markdown**: react-markdown with remark-gfm
 - **Icons**: Lucide React
+- **Web Search**: Jina AI
 
 ## 🌍 Environmental Impact
 
-Traditional AI assistants consume massive amounts of data center resources:
-- Water for cooling
-- Electricity for servers
-- Carbon emissions from power generation
+| Metric | Standard Cloud AI | Titli AI (Groq) |
+|--------|-------------------|-----------------|
+| Direct Water Usage | ~10ml – 25ml per prompt | Near 0ml |
+| Cooling Method | Water-intensive towers | High-efficiency Air Cooling |
+| Energy Efficiency | Standard GPU Power | 10x More Efficient |
+| Carbon Footprint | Moderate | Minimal |
 
-**Titli is different**:
-- ✅ Zero data center water usage
-- ✅ Zero server electricity
-- ✅ Zero network bandwidth after initial download
-- ✅ All processing happens on your device
+## 🔐 Security
 
-## 🔋 Battery Optimization
-
-Titli includes a "Sleep Mode" feature:
-- After 10 minutes of inactivity, the AI engine is disposed
-- This frees up memory and reduces battery drain
-- The engine re-initializes when you return (cached, so it's fast!)
+- The Groq API key is stored in `.env.local` (gitignored)
+- The key is only used server-side in the API route — never exposed to the client
+- Chat history is stored locally in your browser's IndexedDB
 
 ## 🎁 Built With Love
 
@@ -115,7 +114,7 @@ This is a gift for someone who cares deeply about the environment and privacy. E
 - No tracking, no analytics
 - No data collection whatsoever
 - Beautiful, calming design
-- Respectful of your device's resources
+- Respectful of the planet's resources
 
 ## 📝 License
 
@@ -123,4 +122,4 @@ MIT License - feel free to use and modify!
 
 ---
 
-Made with 🌱 and ❤️
+Made with 🌱 and 💚

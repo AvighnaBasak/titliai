@@ -48,9 +48,11 @@ export default function ChatInput({
     };
 
     return (
-        <div className="w-full max-w-2xl mx-auto relative group">
+        <div className="w-full mx-auto relative group">
             {/* Main Input Container - Pill Shape */}
-            <div className="relative bg-[#FFFBF5] rounded-[30px] border border-[#E5DAC8] shadow-sm hover:shadow-md transition-shadow duration-300 min-h-[120px] flex flex-col p-4">
+            <div
+                className="relative bg-[#FFFBF5] rounded-[24px] md:rounded-[30px] border border-[#8c926b] shadow-sm hover:shadow-md transition-shadow duration-300 min-h-[70px] md:min-h-[120px] flex flex-col p-[14px_18px] md:p-[20px_25px]"
+            >
 
                 {/* Input Area */}
                 <textarea
@@ -59,12 +61,12 @@ export default function ChatInput({
                     onKeyDown={handleKeyDown}
                     placeholder="Ask Titli"
                     disabled={isLoading}
-                    className="w-full bg-transparent border-none outline-none resize-none text-text-dark placeholder-text-dark/40 font-mono text-lg flex-1 mb-2"
-                    style={{ minHeight: '60px' }}
+                    className="w-full bg-transparent border-none outline-none resize-none text-text-dark placeholder-text-dark/40 font-mono text-base md:text-lg flex-1 mb-1 md:mb-2"
+                    style={{ minHeight: '36px' }}
                 />
 
                 {/* Action Bar (Icons) */}
-                <div className="flex justify-between items-center mt-auto px-1">
+                <div className="flex justify-between items-center mt-auto">
                     {/* Left: Attachment */}
                     <div className="flex items-center gap-2">
                         <button
@@ -99,7 +101,7 @@ export default function ChatInput({
                             className="p-2 bg-text-dark text-pastel-cream rounded-full hover:bg-pastel-pink transition-all transform hover:scale-105 shadow-sm"
                             aria-label="Send"
                         >
-                            <ArrowUp size={20} strokeWidth={2} />
+                            <ArrowUp size={25} strokeWidth={2} />
                         </button>
                     ) : (
                         <button
